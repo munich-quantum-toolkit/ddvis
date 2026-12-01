@@ -8,25 +8,27 @@
 # Licensed under the MIT License
 
 # /// script
-# dependencies = ["nox"]
+# dependencies = [
+#   "nox>=2026.10.20",
+#   "mqt-nox~=1.0.2",
+# ]
 # ///
 
 """Nox sessions."""
 
 from __future__ import annotations
 
-import shutil
-
+import mqt.nox
 import nox
+
+nox.needs_version = ">=2026.10.20"
+nox.options.default_venv_backend = "uv"
 
 
 @nox.session(reuse_venv=True, default=True)
 def lint(session: nox.Session) -> None:
     """Run the linter."""
-    if shutil.which("prek") is None:
-        session.install("prek")
-
-    session.run("prek", "run", "--all-files", *session.posargs, external=True)
+    mqt.nox.lint(session)
 
 
 if __name__ == "__main__":
