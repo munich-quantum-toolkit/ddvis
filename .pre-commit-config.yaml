@@ -88,7 +88,7 @@ repos:
 
   ## Format configuration files with prettier
   - repo: https://github.com/rbubley/mirrors-prettier
-    rev: v3.10.1
+    rev: v3.10.2
     hooks:
       - id: prettier
         types_or: [yaml, html, css, scss, javascript, json, json5]
@@ -96,7 +96,7 @@ repos:
 
   ## Format Markdown files with rumdl
   - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: v0.3.9
+    rev: v0.3.10
     hooks:
       - id: rumdl
         args: [--fix]
